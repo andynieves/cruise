@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cruise countdown</title>
+<meta name="claude:search" content="A countdown to a cruise on Norwegian Dawn, sailing from Jacksonville, Florida on January 19, 2027 at 3 PM. It shows the days left in large numerals with hours, minutes and seconds, above an illustrated cruise ship at sea near a palm beach, then a day-by-day itinerary of ports and times. Also known as a vacation timer or trip countdown.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="Cruise">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8fd8f2,#0c2a4d);--low:light-dark(#ffe3b8,#2f5478);--sea:light-dark(#0b8fa8,#0a4a63);--sea2:light-dark(#066a86,#07364c);--sand:light-dark(#f7dca6,#5d5140);--ink:light-dark(#052f45,#f2fbff);--hull:light-dark(#ffffff,#dfeaf2);--shade:light-dark(#cfe2ec,#a9bfce);--sun:light-dark(#ffc83d,#f6f0d2);--red:#f0503c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea2);color:var(--ink);font:17px/1.4 Outfit,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{min-height:100%;display:flex;flex-direction:column;background:linear-gradient(var(--sky),var(--low) 62%)}
+header{padding:clamp(28px,6vh,64px) 20px 0;text-align:center}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.1;font-weight:600;margin:0}
+#days{font-size:clamp(140px,42vw,250px);line-height:.95;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#unit{font-size:clamp(26px,6vw,36px);font-weight:600;line-height:1.1}
+#clock{display:flex;justify-content:center;gap:26px;margin:18px 0 0}
+#clock div{font-size:15px}
+#clock b{display:block;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.pic{flex:1;min-height:270px;position:relative;overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ship{animation:bob 6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(5px)}}
+footer{background:var(--sea2);color:#fff;padding:22px 20px 34px;text-align:center}
+ol{list-style:none;margin:20px auto 0;padding:0;max-width:440px;text-align:left}
+li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 28px;padding:0 0 20px;position:relative}
+li:last-child{padding-bottom:0}
+li span{font-size:15px;line-height:23px;white-space:nowrap}
+li b{display:block;font-weight:600;font-size:18px;line-height:1.3}
+li::before{content:"";position:absolute;left:99px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--red);z-index:1}
+li.sea::before{box-sizing:border-box;background:var(--sea2);border:2px solid #fff}
+li:not(:last-child)::after{content:"";position:absolute;left:105px;top:12px;bottom:-8px;width:1px;background:#ffffff80}
+footer strong{display:block;font-size:21px;font-weight:600}
+#list{display:flex;align-items:center;justify-content:center;max-width:320px;min-height:60px;margin:20px auto 0;padding:12px 24px;border-radius:999px;background:#c93322;color:#fff;font-size:22px;font-weight:600;text-decoration:none;box-shadow:0 4px 12px #0003}
+#list:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+<main>
+<header>
+<h1>Our cruise on<br>Norwegian Dawn</h1>
+<div id="days" aria-live="off"></div>
+<div id="unit"></div>
+<div id="clock"><div><b id="h"></b>hours</div><div><b id="m"></b>minutes</div><div><b id="s"></b>seconds</div></div>
+<a id="list" href="https://keep.google.com/u/0/#LIST/1rK_KVe43fTPwl8p2KYLNNsFQqZu_zYfx-Ke1kdxcmhHS1-9aaGpqwqV9EJbZVQ" target="_blank" rel="noopener">Our checklist</a>
+</header>
+<div class="pic">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A cruise ship at sea near a palm-lined beach">
+<circle cx="322" cy="92" r="30" fill="var(--sun)"/>
+<rect x="-400" y="172" width="1200" height="140" fill="var(--sea)"/>
+<g id="ship">
+<path d="M70 150h222l34-14q-8 32-28 50H92q-17-14-22-36z" fill="var(--hull)"/>
+<path d="M76 170h232q-4 9-10 16H92q-10-7-16-16z" fill="var(--red)"/>
+<path d="M88 150v-18h196l10 18zM100 132v-16h170l10 16zM114 116v-15h134l12 15z" fill="var(--hull)"/>
+<path d="M88 146h204v4H88zM100 129h178v3H100zM114 113h144v3H114z" fill="var(--shade)"/>
+<path d="M150 101l5-26h28l-3 26z" fill="var(--red)"/><path d="M154 82h28l-1 7h-28z" fill="#fff"/>
+<g id="win" fill="var(--sea2)"></g>
+</g>
+<path d="M-400 184q25-8 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0V320H-400z" fill="var(--sea2)"/>
+<path d="M-400 262q250-20 420 0t780 22v40H-400z" fill="var(--sand)"/>
+<path d="M42 272q14-58 2-112l8-2q15 58 4 114z" fill="#8a5a34"/>
+<g fill="#1f8a5b"><path d="M48 160q-34-26-56 8 30-12 56-8z"/><path d="M48 160q34-28 58 6-30-10-58-6z"/><path d="M48 160q-32 2-36 38 14-26 36-38z"/><path d="M48 160q32 0 40 36-16-26-40-36z"/><path d="M48 160q-14-34-40-26 26 6 40 26zM48 160q10-34 38-30-24 8-38 30z"/></g>
+</svg></div>
+<footer><strong>Sails Tue, Jan 19 at 3:00 PM</strong><ol><li class=""><span>Tue, Jan 19</span><div><b>Jacksonville, Florida</b>Departs 3:00 PM</div></li><li class="sea"><span>Wed, Jan 20</span><div><b>At sea</b></div></li><li class=""><span>Thu, Jan 21</span><div><b>Key West, Florida</b>7:00 AM to 3:00 PM</div></li><li class=""><span>Fri, Jan 22</span><div><b>Great Stirrup Cay, Bahamas</b>9:00 AM to 6:00 PM</div></li><li class="sea"><span>Sat, Jan 23</span><div><b>At sea</b></div></li><li class=""><span>Sun, Jan 24</span><div><b>Jacksonville, Florida</b>Arrives 7:00 AM</div></li></ol></footer>
+</main>
+<script>{
+const $=i=>document.getElementById(i),SAIL=Date.UTC(2027,0,19,20),HOME=Date.UTC(2027,0,24,12); // 3 PM Eastern sailing; Jan 24, 7 AM Eastern return
+let w='';for(const [y,a,b] of [[138,98,276],[121,110,262],[105,124,242],[157,92,292]])for(let x=a;x<b;x+=12)w+=`<rect x="${x}" y="${y}" width="7" height="5" rx="1"/>`;
+$('win').innerHTML=w;
+function tick(){
+ const t=Math.ceil((SAIL-Date.now())/1000),d=Math.floor(t/86400),p=n=>String(n).padStart(2,'0');
+ $('clock').style.display=t>0?'':'none';
+ if(t>0){
+  $('days').textContent=d;$('unit').textContent=d===1?'day to go':'days to go';
+  $('h').textContent=Math.floor(t/3600)%24;$('m').textContent=p(Math.floor(t/60)%60);$('s').textContent=p(t%60);
+ }else{$('days').textContent='';$('unit').textContent=Date.now()<HOME?'Bon voyage!':'Welcome home!'}
+}
+tick();setInterval(tick,1000);
+}</script>
+</body></html>
